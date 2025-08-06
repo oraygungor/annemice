@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICANS ICE Skoru İnteraktif Değerlendirme Aracı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        .note-toggle {
+            cursor: pointer;
+            color: #3b82f6;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+        }
+        .note-content {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 16px;
+            margin-top: 12px;
+            border-radius: 6px;
+        }
+        .result-card {
+            border: 2px solid #10b981;
+        }
+        .result-title {
+            color: #059669;
+        }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #2563eb;
+        }
+        .btn-secondary {
+            background-color: #6b7280;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #4b5563;
+        }
+        .hidden {
+            display: none;
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .checkbox-label input {
+            margin-right: 10px;
+            height: 18px;
+            width: 18px;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8">
+    <div class="max-w-3xl mx-auto">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">ICANS ICE Skoru Değerlendirme Aracı</h1>
+            <p class="text-gray-600 mt-2">DeLLphi-305 Faz 3 Tarlatamab + Durvalumab Protokolü Uyumlu</p>
+        </header>
+
+        <main id="assessment-form">
+            <!-- Adım 1: Yönelim -->
+            <div class="card">
+                <h2 class="text-xl font-semibold text-gray-700">1. Yönelim (Oryantasyon)</h2>
+                <p class="text-sm text-gray-500 mb-4">Her doğru yanıt için 1 puan. (Maks: 4 puan)</p>
+                <div class="space-y-3">
+                    <label class="checkbox-label"><input type="checkbox" id="q1_1" value="1"> "Şu an yıl kaç?"</label>
+                    <label class="checkbox-label"><input type="checkbox" id="q1_2" value="1"> "Hangi aydayız?"</label>
+                    <label class="checkbox-label"><input type="checkbox" id="q1_3" value="1"> "Hangi şehirdeyiz?"</label>
+                    <label class="checkbox-label"><input type="checkbox" id="q1_4" value="1"> "Hangi hastane/evdeyiz?"</label>
+                </div>
+                <div class="mt-4">
+                    <span class="note-toggle" onclick="toggleNote('note1')">Uygulama Notları ▼</span>
+                    <div id="note1" class="note-content hidden">
+                        <h4 class="font-semibold mb-2">Bilmeniz Gerekenler:</h4>
+                        <ul class="list-disc list-inside text-gray-700 space-y-1">
+                            <li>Soruları tam olarak yazıldığı gibi, değiştirmeden sorun.</li>
+                            <li>Hastanın cevabını yönlendirmekten kaçının.</li>
+                            <li>Doğru cevapları önceden bir kenara not alabilirsiniz: Yıl: 2025, Ay: Ağustos, Şehir: Ankara.</li>
+                            <li>Bu adım, hastanın zaman ve mekan algısını ölçerek erken dönem ensefalopati (beyin fonksiyon bozukluğu) belirtilerini saptamaya yardımcı olur.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Adım 2: İsimlendirme -->
+            <div class="card">
+                <h2 class="text-xl font-semibold text-gray-700">2. İsimlendirme</h2>
+                <p class="text-sm text-gray-500 mb-4">Gösterilen nesnelerden kaç tanesini doğru adlandırdı? (Maks: 3 puan)</p>
+                <div class="flex items-center space-x-4">
+                    <label for="q2" class="font-medium">Doğru Sayısı:</label>
+                    <select id="q2" class="p-2 border rounded-md">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                </div>
+                <div class="mt-4">
+                    <span class="note-toggle" onclick="toggleNote('note2')">Uygulama Notları ▼</span>
+                    <div id="note2" class="note-content hidden">
+                        <h4 class="font-semibold mb-2">Yapılacaklar:</h4>
+                        <ul class="list-disc list-inside text-gray-700 space-y-1">
+                            <li>Teste başlamadan önce 3 farklı ve yaygın olarak bilinen nesne hazırlayın (örn: kalem, saat, anahtar, gözlük, düğme).</li>
+                            <li>Her bir nesneyi tek tek gösterip "Bu nedir?" diye sorun.</li>
+                            <li>Hastanın nesneleri adlandırma yeteneği, konuşma merkezindeki (ekspresif afazi) olası bir sorunu gösterebilir.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Adım 3: Komut Takibi -->
+            <div class="card">
+                <h2 class="text-xl font-semibold text-gray-700">3. Komut Takibi</h2>
+                <p class="text-sm text-gray-500 mb-4">Verilen basit komutu doğru şekilde yerine getirdi mi? (Maks: 1 puan)</p>
+                <label class="checkbox-label"><input type="checkbox" id="q3" value="1"> "İki parmağını göster" VEYA "Gözlerini kapat, dilini çıkar" komutunu yerine getirdi.</label>
+                <div class="mt-4">
+                    <span class="note-toggle" onclick="toggleNote('note3')">Uygulama Notları ▼</span>
+                    <div id="note3" class="note-content hidden">
+                        <h4 class="font-semibold mb-2">Bilmeniz Gerekenler:</h4>
+                        <ul class="list-disc list-inside text-gray-700 space-y-1">
+                            <li>Komutu net ve basit bir dille bir kez söyleyin.</li>
+                            <li>Bu test, hastanın basit sözlü komutları anlama ve motor planlama becerisini ölçer. Fiziksel bir engeli varsa bunu göz önünde bulundurun.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Adım 4: Yazma -->
+            <div class="card">
+                <h2 class="text-xl font-semibold text-gray-700">4. Yazma</h2>
+                <p class="text-sm text-gray-500 mb-4">İstenen cümleyi anlamlı bir şekilde yazabildi mi? (Maks: 1 puan)</p>
+                <label class="checkbox-label"><input type="checkbox" id="q4" value="1"> "Türkiye’nin başkenti Ankara’dır" cümlesini yazdı.</label>
+                <div class="mt-4">
+                    <span class="note-toggle" onclick="toggleNote('note4')">Uygulama Notları ▼</span>
+                    <div id="note4" class="note-content hidden">
+                        <h4 class="font-semibold mb-2">Yapılacaklar:</h4>
+                        <ul class="list-disc list-inside text-gray-700 space-y-1">
+                            <li>Hastaya bir kağıt ve kalem verin.</li>
+                            <li>Cümleyi yazmasını isteyin. Yazım hataları veya bozuk el yazısı önemli değil, önemli olan cümlenin anlamlı bir bütün olarak organize edilebilmesidir.</li>
+                            <li>Bu adım, ince motor becerilerini ve dil organizasyon yeteneğini değerlendirir.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Adım 5: Dikkat -->
+            <div class="card">
+                <h2 class="text-xl font-semibold text-gray-700">5. Dikkat</h2>
+                <p class="text-sm text-gray-500 mb-4">100'den geriye 10'ar 10'ar sayabildi mi? (Maks: 1 puan)</p>
+                <label class="checkbox-label"><input type="checkbox" id="q5" value="1"> 100'den geriye doğru 10'ar sayma görevini başarıyla tamamladı (100, 90, 80...).</label>
+                <div class="mt-4">
+                    <span class="note-toggle" onclick="toggleNote('note5')">Uygulama Notları ▼</span>
+                    <div id="note5" class="note-content hidden">
+                        <h4 class="font-semibold mb-2">Bilmeniz Gerekenler:</h4>
+                        <ul class="list-disc list-inside text-gray-700 space-y-1">
+                            <li>Hastadan 100'den başlayarak geriye doğru 10'ar saymasını isteyin.</li>
+                            <li>Küçük hatalar yapabilir, önemli olan göreve odaklanıp sürdürüp sürdüremediğidir. Görevi tamamen yapamazsa veya çok zorlanırsa puan vermeyin.</li>
+                            <li>Bu test, dikkati sürdürme yeteneğini ölçer.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Butonlar -->
+            <div class="flex space-x-4 mt-6">
+                <button onclick="calculateScore()" class="btn btn-primary flex-1">Skoru Hesapla</button>
+                <button onclick="resetForm()" class="btn btn-secondary flex-1">Sıfırla</button>
+            </div>
+
+            <!-- Sonuç Alanı -->
+            <div id="result-container" class="card result-card mt-8 hidden">
+                <h2 class="text-2xl font-bold result-title mb-4">Değerlendirme Sonucu</h2>
+                <div class="space-y-3 text-lg">
+                    <p><strong>Toplam ICE Skoru:</strong> <span id="total-score" class="font-bold text-blue-600"></span></p>
+                    <p><strong>ICANS Derecesi:</strong> <span id="icans-grade" class="font-bold text-blue-600"></span></p>
+                    <p><strong>Klinik Anlamı:</strong> <span id="clinical-meaning" class="font-bold text-blue-600"></span></p>
+                </div>
+                <div id="grade4-warning" class="mt-4 p-3 bg-red-100 border-l-4 border-red-500 text-red-700 rounded-md hidden">
+                    <p class="font-bold">Önemli Uyarı!</p>
+                    <p>Hasta ile iletişim kurulamıyorsa, bu durum Grade 4 (Komatöz / yaşamı tehdit eden durum) olarak kabul edilir. Lütfen durumu acilen doktoruna bildirin.</p>
+                </div>
+            </div>
+            
+            <!-- Genel Notlar -->
+            <div class="card mt-8 bg-blue-50 border border-blue-200">
+                <h3 class="text-lg font-semibold text-blue-800 mb-3">Genel Hatırlatmalar ve İpuçları</h3>
+                <ul class="list-disc list-inside text-blue-900 space-y-2">
+                    <li><strong>Süre:</strong> Tüm testin 2 dakikadan kısa sürmesi hedeflenir.</li>
+                    <li><strong>Sıra:</strong> Soruları her zaman yukarıdaki sırayla ve aynı ifadelerle sorun.</li>
+                    <li><strong>Geçersiz Durum:</strong> Eğer hasta bilincini baskılayan bir ilaç (sedatif vb.) alıyorsa, bu testin sonucu geçersiz sayılır. Değerlendirme, başka bir nedenle açıklanamayan nörolojik durumlar için yapılmalıdır.</li>
+                    <li><strong>Belgeleme:</strong> Her sonucu, tarihi ve saatiyle birlikte not alarak doktoruyla paylaşın. Puandaki herhangi bir düşüş önemlidir.</li>
+                    <li><strong>Amaç:</strong> Bu testin amacı, tedavinin olası bir yan etkisi olan ciddi nörotoksisiteyi (beyin ve sinir sistemi üzerindeki zehirli etki) erken evrede yakalamaktır.</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Notları açıp kapatmak için fonksiyon
+        function toggleNote(noteId) {
+            const noteElement = document.getElementById(noteId);
+            noteElement.classList.toggle('hidden');
+        }
+
+        // Formu sıfırlama fonksiyonu
+        function resetForm() {
+            document.getElementById('assessment-form').reset();
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            document.getElementById('q2').value = 0;
+            
+            const resultContainer = document.getElementById('result-container');
+            resultContainer.classList.add('hidden');
+            
+            document.getElementById('total-score').textContent = '';
+            document.getElementById('icans-grade').textContent = '';
+            document.getElementById('clinical-meaning').textContent = '';
+            document.getElementById('grade4-warning').classList.add('hidden');
+        }
+
+        // Skoru hesaplama fonksiyonu
+        function calculateScore() {
+            let score = 0;
+
+            // Adım 1: Yönelim
+            if (document.getElementById('q1_1').checked) score += 1;
+            if (document.getElementById('q1_2').checked) score += 1;
+            if (document.getElementById('q1_3').checked) score += 1;
+            if (document.getElementById('q1_4').checked) score += 1;
+
+            // Adım 2: İsimlendirme
+            score += parseInt(document.getElementById('q2').value);
+
+            // Adım 3: Komut Takibi
+            if (document.getElementById('q3').checked) score += 1;
+
+            // Adım 4: Yazma
+            if (document.getElementById('q4').checked) score += 1;
+
+            // Adım 5: Dikkat
+            if (document.getElementById('q5').checked) score += 1;
+
+            // Sonuçları göster
+            const resultContainer = document.getElementById('result-container');
+            document.getElementById('total-score').textContent = score;
+
+            let grade = '';
+            let meaning = '';
+            const grade4Warning = document.getElementById('grade4-warning');
+            grade4Warning.classList.add('hidden');
+
+            if (score >= 7 && score <= 9) {
+                grade = 'Grade 1';
+                meaning = 'Hafif nörolojik bulgular.';
+            } else if (score >= 3 && score <= 6) {
+                grade = 'Grade 2';
+                meaning = 'Orta düzey ensefalopati.';
+            } else if (score >= 0 && score <= 2) {
+                grade = 'Grade 3';
+                meaning = 'Ciddi ensefalopati.';
+                if (score === 0) {
+                     grade4Warning.classList.remove('hidden');
+                }
+            }
+            
+            // Özel durum: Skor 10 ise
+            if (score === 10) {
+                grade = 'Grade 0';
+                meaning = 'Normal. Nörolojik bir bulgu saptanmadı.';
+            }
+
+            // Grade 4 durumu için özel kontrol. Bu, skorlamadan çok gözleme dayalıdır.
+            // Arayüzde sadece uyarı olarak belirtiyoruz.
+            // Gerçek Grade 4 (iletişim yok) durumu kullanıcı tarafından ayrıca değerlendirilmelidir.
+
+            document.getElementById('icans-grade').textContent = grade;
+            document.getElementById('clinical-meaning').textContent = meaning;
+            
+            resultContainer.classList.remove('hidden');
+            resultContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
